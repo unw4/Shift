@@ -1,0 +1,3 @@
+# GitHub Linguist — only count Solidity contracts
+frontend/**   linguist-vendored
+agent/**      linguist-vendored

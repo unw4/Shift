@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Sword shimmer animation ───────────────────────────────────────────── */
+@keyframes swordShimmer {
+  0%   { transform: translateX(-200%) skewX(-20deg); opacity: 0; }
+  10%  { opacity: 1; }
+  40%  { transform: translateX(400%)  skewX(-20deg); opacity: 0.6; }
+  50%, 100% { transform: translateX(400%) skewX(-20deg); opacity: 0; }
+}
+
+.sword-shimmer {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.sword-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(245, 197, 24, 0.15) 35%,
+    rgba(245, 197, 24, 0.7)  50%,
+    rgba(245, 197, 24, 0.15) 65%,
+    transparent 80%
+  );
+  animation: swordShimmer 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Mascot animations ─────────────────────────────────────────────────── */
+@keyframes sleepBob {
+  0%, 100% { transform: translateY(0)   rotate(-6deg); }
+  50%       { transform: translateY(-9px) rotate(-6deg); }
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%       { transform: rotate(2.5deg); }
+}
+
+@keyframes panicShake {
+  0%, 100% { transform: translateX(0)    rotate(0deg); }
+  25%       { transform: translateX(-6px) rotate(-4deg); }
+  75%       { transform: translateX(6px)  rotate(4deg); }
+}
+
+@keyframes zzzFloat {
+  0%   { opacity: 0;   transform: translate(0, 0)    scale(0.5); }
+  25%  { opacity: 0.9;                                            }
+  100% { opacity: 0;   transform: translate(10px, -36px) scale(1.15); }
+}
+
+@keyframes noteFloat {
+  0%   { opacity: 0;   transform: translateY(0)     rotate(0deg);   }
+  20%  { opacity: 0.9;                                               }
+  100% { opacity: 0;   transform: translateY(-32px) rotate(20deg);  }
+}
+
+@keyframes sweatDrop {
+  0%   { opacity: 0;   transform: translateY(-6px);  }
+  25%  { opacity: 0.85;                               }
+  100% { opacity: 0;   transform: translateY(18px);  }
+}
+
+@keyframes exclaimBounce {
+  from { transform: scale(1)    rotate(-6deg); }
+  to   { transform: scale(1.35) rotate(6deg);  }
+}
+
+@keyframes chickenLay {
+  0%, 100% { transform: translateY(0); }
+  25%       { transform: translateY(-20px); }
+  65%       { transform: translateY(-13px); }
+}
+
+@keyframes eggDrop {
+  0%   { opacity: 0;   transform: translateY(-4px)  scale(0.7); }
+  18%  { opacity: 1;   transform: translateY(0px)   scale(1);   }
+  75%  { opacity: 0.9; transform: translateY(22px)  scale(1);   }
+  100% { opacity: 0;   transform: translateY(30px)  scale(1);   }
+}
+
+@layer base {
+  * {
+    box-sizing:    border-box;
+    border-radius: 0 !important;
+  }
+
+  html {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #111111;
+    color:            #e5e5e5;
+    min-height:       100vh;
+  }
+
+  ::selection {
+    background-color: #F5C518;
+    color:            #111111;
+  }
+
+  ::-webkit-scrollbar       { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #111111; }
+  ::-webkit-scrollbar-thumb { background: #333333; }
+  ::-webkit-scrollbar-thumb:hover { background: #555555; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-raised border border-border-subtle p-5;
+  }
+
+  .label {
+    @apply text-[11px] font-medium tracking-[0.08em] text-text-muted uppercase mb-2;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  .value-primary {
+    @apply text-4xl font-bold text-status-warn tabular-nums;
+    font-family: var(--font-jetbrains), monospace;
+  }
+
+  .badge {
+    @apply inline-flex items-center border px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] uppercase;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  .btn {
+    @apply border border-border-mid bg-surface-raised text-text-primary px-4 py-2 text-[11px] font-semibold
+           tracking-[0.06em] uppercase cursor-pointer transition-colors duration-100
+           hover:bg-surface-hover hover:border-text-muted;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  .btn-accent {
+    @apply border border-status-warn/40 bg-surface-raised text-status-warn px-4 py-2 text-[11px]
+           font-semibold tracking-[0.06em] uppercase cursor-pointer transition-colors duration-100
+           hover:bg-status-warn/10 hover:border-status-warn;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+}
